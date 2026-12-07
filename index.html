@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashly - Flashcard Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+            <div class="logo">✦ Flashly</div>
+
+            <div class="profile">
+                <div class="profile-icon">🎓</div>
+                <div>
+                    <h3>My Learning</h3>
+                    <p>Keep growing!</p>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#home" class="active">🏠 Dashboard</a>
+                <a href="#study">📚 Study Cards</a>
+                <a href="#manage">✏️ Manage Cards</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <span>✨ Keep learning</span>
+                <p>Small steps, big progress.</p>
+            </div>
+        </aside>
+
+        <main class="main-content" id="home">
+
+            <header class="topbar">
+                <div>
+                    <p class="welcome">WELCOME BACK 👋</p>
+                    <h1>Let's make learning fun!</h1>
+                    <p class="subtitle">Practice a little every day and grow your knowledge.</p>
+                </div>
+                <div class="top-icon">🌈</div>
+            </header>
+
+            <section class="stats">
+                <div class="stat-card purple">
+                    <div class="stat-icon">📚</div>
+                    <p>Total Flashcards</p>
+                    <h2 id="totalCards">0</h2>
+                </div>
+
+                <div class="stat-card pink">
+                    <div class="stat-icon">🧠</div>
+                    <p>Current Card</p>
+                    <h2 id="currentCard">0</h2>
+                </div>
+
+                <div class="stat-card blue">
+                    <div class="stat-icon">⭐</div>
+                    <p>Learning Status</p>
+                    <h2 id="status">Ready!</h2>
+                </div>
+            </section>
+
+            <section class="study-section" id="study">
+                <div class="section-heading">
+                    <div>
+                        <h2>Study Time 🚀</h2>
+                        <p>Click the card to reveal its answer.</p>
+                    </div>
+                    <span class="card-count" id="cardCount">Card 0 of 0</span>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <div class="flashcard" id="flashcard">
+                    <div class="card-label" id="cardLabel">QUESTION</div>
+                    <div class="card-content" id="cardContent">
+                        Loading...
+                    </div>
+                    <div class="card-hint" id="cardHint">👆 Click to reveal answer</div>
+                </div>
+
+                <div class="navigation">
+                    <button class="nav-btn previous" id="previousBtn">← Previous</button>
+                    <button class="nav-btn reveal" id="revealBtn">Show Answer</button>
+                    <button class="nav-btn next" id="nextBtn">Next →</button>
+                </div>
+            </section>
+
+            <section class="manage-section" id="manage">
+                <div class="section-heading">
+                    <div>
+                        <h2>Manage Flashcards ✏️</h2>
+                        <p>Create your own learning collection.</p>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <h3 id="formTitle">➕ Add a New Flashcard</h3>
+
+                    <form id="flashcardForm">
+                        <input type="hidden" id="editIndex">
+
+                        <label for="questionInput">Question</label>
+                        <textarea id="questionInput" placeholder="Enter your question..." required></textarea>
+
+                        <label for="answerInput">Answer</label>
+                        <textarea id="answerInput" placeholder="Enter the answer..." required></textarea>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="add-btn" id="saveBtn">+ Add Flashcard</button>
+                            <button type="button" class="cancel-btn" id="cancelBtn" hidden>Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-list" id="cardList"></div>
+            </section>
+
+            <footer>
+                Made with 💜 for curious minds.
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
